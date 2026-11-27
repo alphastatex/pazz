@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /libs/
+Disallow: /pazz/libs/
 
-# TODO: заменить https://pazz.example на боевой домен
-Sitemap: https://pazz.example/sitemap.xml
+Sitemap: https://alphastatex.github.io/pazz/sitemap.xml
