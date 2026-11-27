@@ -1,0 +1,71 @@
+/* Design tokens: шрифты, палитра, слои, движение, форма.
+   Единственное место, где задаются «сырые» значения. */
+
+/* Clash Display — только латинский вордмарк PAZZ (кириллицы в файле нет). */
+@font-face { font-family: 'Clash Display'; src: url('../assets/fonts/ClashDisplay-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* Onest (OFL) — display-шрифт с кириллицей. Разбит на два сабсета. */
+@font-face { font-family: 'Onest'; src: url('../assets/fonts/Onest-Cyrillic.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; src: url('../assets/fonts/Onest-Latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* IBM Plex Sans — акцентный текст. Сабсет до Latin + Cyrillic. */
+@font-face { font-family: 'IBM Plex Sans'; src: url('../assets/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
+@layer tokens {
+:root {
+  /* Палитра */
+  --volcanic-slag: #303030;
+  --alpine-ice:    #EDECEC;
+  --lichen-green:  #A4E630;
+  --summit-stone:  #8A8C8F;
+
+  /* Семантика цвета */
+  --bg:            var(--alpine-ice);
+  --bg-alt:        var(--volcanic-slag);
+  --surface:       #FFFFFF;
+  --surface-alt:   #F6F5F5;
+  --text:          var(--volcanic-slag);
+  --text-dim:      #66696D;
+  --text-muted:    #A0A0A0;
+  --text-inv:      var(--alpine-ice);
+  --signal:        var(--lichen-green);
+  --line:          var(--volcanic-slag);
+  --line-light:    rgba(48, 48, 48, 0.15);
+  --focus:         var(--volcanic-slag);
+
+  /* Слои (z-index) */
+  --z-title:   1;
+  --z-scene:   2;
+  --z-overlay: 3;
+  --z-content: 10;
+  --z-card:    15;
+  --z-index:   40;
+  --z-grain:   90;
+  --z-header:  100;
+  --z-cursor:  200;
+  --z-skip:    9999;
+
+  /* Движение */
+  --dur-fast: 0.2s;
+  --dur:      0.3s;
+  --dur-slow: 0.5s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Форма */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-pill: 40px;
+  --radius-round: 999px;
+  --focus-ring:  3px;
+
+  /* Типографика */
+  --font-display:  'Onest', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-wordmark: 'Clash Display', 'Onest', 'Segoe UI', system-ui, sans-serif;
+  --font-accent:   'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* Сетка */
+  --container: 1440px;
+  --gutter:    clamp(20px, 4vw, 48px);
+}
+}

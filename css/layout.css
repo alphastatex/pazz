@@ -1,0 +1,152 @@
+@layer layout {
+/* Layout: шапка, навигация/меню, сетка страницы, индекс секций, зерно, подвал. */
+
+/* Шапка: светлый полупрозрачный фон + blur, тёмный текст.
+   .is-over-dark включается скриптом над тёмными секциями. */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--gutter);
+  background: rgba(237, 236, 236, 0.9);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid var(--line-light);
+  color: var(--volcanic-slag);
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+.site-header.is-over-dark { background: rgba(48, 48, 48, 0.92); color: var(--text-inv); border-bottom-color: rgba(237, 236, 236, 0.18); }
+.site-header.is-over-dark .nav a { color: var(--text-inv); }
+.site-header :focus-visible { outline-color: var(--volcanic-slag); }
+.site-header.is-over-dark :focus-visible { outline-color: var(--lichen-green); }
+.site-header .logo {
+  position: relative;
+  z-index: var(--z-overlay);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-wordmark);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+  color: inherit;
+}
+
+.nav { display: flex; gap: clamp(16px, 3vw, 32px); font-family: var(--font-accent); font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav ul { display: flex; gap: inherit; }
+.nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; color: inherit; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform var(--dur) var(--ease-out); }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+.site-header.is-over-dark .nav a::after { background: var(--signal); }
+.nav a.is-active { color: var(--volcanic-slag); }
+.nav a.is-active::after { transform: scaleX(1); }
+.site-header.is-over-dark .nav a.is-active { color: var(--signal); }
+
+.menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; color: inherit; position: relative; z-index: var(--z-overlay); border-radius: var(--radius-md); }
+.menu-toggle__icon { position: relative; display: block; width: 24px; height: 16px; }
+.menu-toggle__icon span { position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; transition: transform var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease-out); }
+.menu-toggle__icon span:nth-child(1) { top: 0; }
+.menu-toggle__icon span:nth-child(2) { top: 7px; }
+.menu-toggle__icon span:nth-child(3) { top: 14px; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon > span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon > span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon > span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.container { width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; position: relative; z-index: var(--z-content); }
+
+/* Без z-index у светлых секций: они не создают stacking context,
+   поэтому .container (z-index 10) оказывается выше слоя стула (z-index 2). */
+main > section { padding: clamp(80px, 10vh, 140px) 0; scroll-margin-top: 80px; position: relative; }
+
+/* Фиксированный индекс секций 01–05 (только JS + широкий экран). */
+.section-index { display: none; transition: opacity 0.25s var(--ease-out); }
+.section-index ol { display: flex; flex-direction: column; gap: 10px; }
+.section-index a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 24px; font-family: var(--font-accent); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; color: var(--text-dim); }
+.section-index__num { font-variant-numeric: tabular-nums; }
+.section-index__label { text-transform: uppercase; opacity: 0; transform: translateX(6px); transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); white-space: nowrap; }
+.section-index a:hover .section-index__label { opacity: 1; transform: none; }
+.section-index a:hover, .section-index a.is-active { color: var(--volcanic-slag); }
+.section-index a.is-active .section-index__num { color: var(--volcanic-slag); }
+.section-index a.is-active .section-index__num::after { content: ''; display: inline-block; width: 18px; height: 1px; margin-left: 8px; background: var(--signal); vertical-align: middle; }
+.section-index.is-over-dark a { color: var(--text-muted); }
+.section-index.is-over-dark a:hover, .section-index.is-over-dark a.is-active { color: var(--text-inv); }
+.section-index.is-over-dark a.is-active .section-index__num { color: var(--text-inv); }
+
+/* Во время лаймового выезда в #join индекс временно уходит, чтобы не спорить
+   с заливкой: он декоративный и дублирует навигацию в шапке. Полоса 64px,
+   разметка и логика active не меняются. */
+.section-index.is-faded { opacity: 0; pointer-events: none; }
+
+/* Тонкий статичный grain (SVG data URI, без анимации и will-change). */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.site-footer { padding: 40px var(--gutter); border-top: 1px solid var(--line-light); font-family: var(--font-accent); font-size: 0.875rem; font-weight: 500; text-align: center; letter-spacing: 0.05em; position: relative; z-index: var(--z-content); }
+.site-footer__demo { max-width: 52ch; margin: 8px auto 0; color: var(--text-dim); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+
+@media (min-width: 1200px) {
+  /* Резервируем правую полосу под фиксированный индекс, чтобы он не
+     пересекался с контентом (плюсы FAQ, правые края карточек и форм). */
+  .js main > section > .container { padding-right: 64px; }
+  .js .section-index { display: block; position: fixed; top: 50%; right: clamp(16px, 1.6vw, 28px); transform: translateY(-50%); z-index: var(--z-index); }
+}
+
+@media (max-width: 768px) {
+  /* backdrop-filter создаёт containing block для fixed-потомков и ломал бы
+     полноэкранный оверлей меню, поэтому на мобиле blur отключаем. */
+  .site-header { padding: 12px var(--gutter); -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(237, 236, 236, 0.96); }
+  .site-header.is-over-dark { background: rgba(48, 48, 48, 0.96); }
+  .menu-toggle { display: inline-flex; }
+  .site-header .logo { font-size: 1.375rem; }
+
+  /* Полноэкранное меню-оверлей: закрыто по умолчанию, открывается .is-open. */
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-title);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--radius-sm);
+    padding: calc(88px + env(safe-area-inset-top)) var(--gutter) calc(40px + env(safe-area-inset-bottom));
+    background: var(--alpine-ice);
+    color: var(--volcanic-slag);
+    border: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    overflow-y: auto;
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility var(--dur);
+  }
+  .nav ul { display: flex; flex-direction: column; gap: 0; }
+  .nav.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+  .nav a { display: flex; align-items: center; min-height: 56px; padding: 10px 0; font-size: clamp(1.5rem, 7vw, 2rem); font-weight: 500; letter-spacing: 0.02em; border-bottom: 1px solid var(--line-light); }
+  .nav a::after { display: none; }
+  .nav.is-open a { color: var(--volcanic-slag); }
+
+  /* Пока меню открыто, шапка остаётся светлой над любыми секциями. */
+  .site-header.is-menu-open, .site-header.is-menu-open.is-over-dark { background: var(--alpine-ice); color: var(--volcanic-slag); border-bottom-color: var(--line-light); }
+  .site-header.is-menu-open .logo, .site-header.is-menu-open .nav a, .site-header.is-menu-open.is-over-dark .nav a { color: var(--volcanic-slag); }
+  .site-header.is-menu-open :focus-visible { outline-color: var(--volcanic-slag); }
+
+  body.menu-open { overflow: hidden; }
+
+  /* Без JS меню не может открыться оверлеем — показываем навигацию в потоке. */
+  html:not(.js) .site-header { position: static; flex-wrap: wrap; gap: 8px; background: var(--alpine-ice); }
+  html:not(.js) .menu-toggle { display: none; }
+  html:not(.js) .nav { position: static; inset: auto; opacity: 1; visibility: visible; pointer-events: auto; transform: none; padding: 4px 0 0; background: transparent; overflow: visible; }
+  html:not(.js) .nav ul { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+  html:not(.js) .nav a { min-height: 44px; padding: 6px 0; font-size: 0.8125rem; border-bottom: 0; }
+}
+}

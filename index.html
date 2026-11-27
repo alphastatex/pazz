@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="PAZZ — мебель ручной работы в Москве. Геометрия ремесла: честные соединения, выверенные линии, живой материал. Изделия на заказ.">
+  <meta name="theme-color" content="#EDECEC">
+  <meta name="robots" content="index, follow">
+  <title>PAZZ — мебель ручной работы, Москва</title>
+
+  <!-- TODO: заменить https://pazz.example на боевой домен после деплоя -->
+  <link rel="canonical" href="https://pazz.example/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="PAZZ">
+  <meta property="og:title" content="PAZZ — мебель ручной работы, Москва">
+  <meta property="og:description" content="Геометрия ремесла: честные соединения, выверенные линии, живой материал. Мебель на заказ в Москве.">
+  <meta property="og:url" content="https://pazz.example/">
+  <meta property="og:image" content="https://pazz.example/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PAZZ — мебель ручной работы. Геометрия ремесла.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PAZZ — мебель ручной работы, Москва">
+  <meta name="twitter:description" content="Геометрия ремесла: честные соединения, выверенные линии, живой материал.">
+  <meta name="twitter:image" content="https://pazz.example/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="PAZZ — мебель ручной работы. Геометрия ремесла.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/favicon-180.png">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+
+  <!-- Preload только критичных для первого экрана ресурсов: латинский вордмарк,
+       акцентный текст hero и LCP-кадр стула. Display-шрифт секций и остальное
+       грузятся через CSS (`font-display: swap`). -->
+  <link rel="preload" href="assets/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        href="assets/catalog/hero-chair-640.avif"
+        imagesrcset="assets/catalog/hero-chair-320.avif 320w, assets/catalog/hero-chair-640.avif 640w, assets/catalog/hero-chair-960.avif 960w"
+        imagesizes="(max-width: 768px) 290px, 480px">
+
+  <!-- Слои объявлены заранее, чтобы порядок каскада не зависел от загрузки файлов. -->
+  <style>@layer tokens, base, layout, components, sections;</style>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <noscript>
+    <style>
+      /* Без JS форма не отправится: оставляем видимые контакты и скрываем форму. */
+      .contact-form { display: none !important; }
+    </style>
+  </noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FurnitureStore",
+        "@id": "https://pazz.example/#store",
+        "name": "PAZZ",
+        "description": "Мебель ручной работы на заказ: честные соединения, выверенные линии, живой материал.",
+        "url": "https://pazz.example/",
+        "image": "https://pazz.example/assets/og-cover.png",
+        "logo": "https://pazz.example/assets/favicon.svg",
+        "priceRange": "₽₽₽"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-chair",
+        "name": "Стул «Шип»",
+        "image": "https://pazz.example/assets/catalog/chair.png",
+        "description": "Стул «Шип» из ясеня с льняной обивкой и ручной подгонкой шипов.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень, лён"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-armchair",
+        "name": "Кресло «Царга»",
+        "image": "https://pazz.example/assets/catalog/armchair.png",
+        "description": "Кресло «Царга» из ясеня с льняной обивкой и широкой царгой.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень, лён"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-dining-table",
+        "name": "Стол «Гнездо»",
+        "image": "https://pazz.example/assets/catalog/dining-table.png",
+        "description": "Обеденный стол «Гнездо» из ясеня с соединением в потайной паз.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-coffee-table",
+        "name": "Стол «Фуга»",
+        "image": "https://pazz.example/assets/catalog/coffee-table.png",
+        "description": "Журнальный стол «Фуга» из ясеня с нижней полкой.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-console-table",
+        "name": "Консоль «Нагель»",
+        "image": "https://pazz.example/assets/catalog/console-table.png",
+        "description": "Консольный стол «Нагель» из ясеня с нижней полкой.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-stool",
+        "name": "Табурет «Шкант»",
+        "image": "https://pazz.example/assets/catalog/stool.png",
+        "description": "Табурет «Шкант» из ясеня на шкантах.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-bench",
+        "name": "Скамья «Врубка»",
+        "image": "https://pazz.example/assets/catalog/bench.png",
+        "description": "Скамья «Врубка» из ясеня на врубных опорах.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://pazz.example/#product-shelf",
+        "name": "Полка «Ласточкин хвост»",
+        "image": "https://pazz.example/assets/catalog/shelf.png",
+        "description": "Полка «Ласточкин хвост» из ясеня с деревянными кронштейнами.",
+        "brand": { "@type": "Brand", "name": "PAZZ" },
+        "material": "Ясень"
+      },
+      {
+        "@type": "ItemList",
+        "name": "Изделия PAZZ",
+        "numberOfItems": 8,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@id": "https://pazz.example/#product-chair" } },
+          { "@type": "ListItem", "position": 2, "item": { "@id": "https://pazz.example/#product-dining-table" } },
+          { "@type": "ListItem", "position": 3, "item": { "@id": "https://pazz.example/#product-coffee-table" } },
+          { "@type": "ListItem", "position": 4, "item": { "@id": "https://pazz.example/#product-armchair" } },
+          { "@type": "ListItem", "position": 5, "item": { "@id": "https://pazz.example/#product-console-table" } },
+          { "@type": "ListItem", "position": 6, "item": { "@id": "https://pazz.example/#product-stool" } },
+          { "@type": "ListItem", "position": 7, "item": { "@id": "https://pazz.example/#product-bench" } },
+          { "@type": "ListItem", "position": 8, "item": { "@id": "https://pazz.example/#product-shelf" } }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Из каких материалов вы работаете?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ясень, дуб, орех, металл и латунь. Используем масло и воск без скрытых шпаклёвок и фабричных заготовок."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как оформить заказ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Напишите в Telegram, на почту или через форму: расскажите об изделии, размерах и сроках. Мы ответим в течение рабочего дня."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько занимает изготовление?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Срок зависит от изделия и загрузки мастерской. Точный срок подтверждаем после обсуждения задачи."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Доставляете ли вы по России?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Доставка по Москве и России — условия обсуждаются при заказе. Возможен самовывоз из мастерской в Москве."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <a class="logo" href="#hero" aria-label="PAZZ — на главную">PAZZ</a>
+    <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#manifest">манифест</a></li>
+        <li><a href="#join">соединение</a></li>
+        <li><a href="#catalog">изделия</a></li>
+        <li><a href="#craft">мастерская</a></li>
+        <li><a href="#contact">связаться</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <!-- Фиксированный индекс секций 01–05: декоративная дублирующая навигация.
+       Показывается только при активном JS и на широких экранах. -->
+  <nav class="section-index" aria-hidden="true">
+    <ol>
+      <li><a href="#manifest" tabindex="-1"><span class="section-index__label">Манифест</span><span class="section-index__num">01</span></a></li>
+      <li><a href="#join" tabindex="-1"><span class="section-index__label">Соединение</span><span class="section-index__num">02</span></a></li>
+      <li><a href="#catalog" tabindex="-1"><span class="section-index__label">Изделия</span><span class="section-index__num">03</span></a></li>
+      <li><a href="#craft" tabindex="-1"><span class="section-index__label">Мастерская</span><span class="section-index__num">04</span></a></li>
+      <li><a href="#contact" tabindex="-1"><span class="section-index__label">Связаться</span><span class="section-index__num">05</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <section id="hero" class="hero">
+      <div class="hero__top">
+        <p class="hero__eyebrow">Мебель ручной работы · Москва</p>
+        <p class="hero__category">Изделия</p>
+      </div>
+
+      <h1 class="sr-only">PAZZ — мебель ручной работы, Москва</h1>
+      <div class="hero__main">
+        <span class="hero__title" id="hero-title" aria-hidden="true">PAZZ</span>
+        <span class="hero__title hero__title--outline" aria-hidden="true">PAZZ</span>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__desc">
+          <p>Мы создаем предметы, которые бросают вызов скучным интерьерам. Каждое соединение — это точный расчет и ручная работа.</p>
+        </div>
+        <div class="hero__action">
+          <a class="btn" href="#catalog" data-magnetic>Смотреть изделия</a>
+        </div>
+      </div>
+
+      <!-- Витрина: fixed-слой на весь вьюпорт при активном JS (класс js на html),
+           без JS — absolute в пределах hero. z-index 2 — выше фонов светлых
+           секций и ниже контента (z-index 10) и тёмных секций (z-index 3).
+           Один кадр — стул: медленно уезжает вверх вместе со скроллом и
+           скрывается после выхода #join (см. hero-scene.js). Заголовок PAZZ
+           в потоке hero: зелёный слой под витриной, обводка — над. -->
+      <div class="chair-layer" id="parallax-chair" aria-hidden="true">
+        <div class="chair-layer__item" id="chair-item">
+          <picture>
+            <source type="image/avif" srcset="assets/catalog/hero-chair-320.avif 320w, assets/catalog/hero-chair-640.avif 640w, assets/catalog/hero-chair-960.avif 960w" sizes="(max-width: 768px) 290px, 480px">
+            <source type="image/webp" srcset="assets/catalog/hero-chair-320.webp 320w, assets/catalog/hero-chair-640.webp 640w, assets/catalog/hero-chair-960.webp 960w" sizes="(max-width: 768px) 290px, 480px">
+            <img src="assets/catalog/hero-chair.png" alt="" class="hero__chair" width="1000" height="1250" decoding="sync" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifest" class="manifest">
+      <div class="container">
+        <h2 class="section-title" data-num="01" data-split>Манифест</h2>
+        <p>Мы строим мебель на честных соединениях: без саморезов в ответственных узлах, без шпаклёвки под шпоном, без фабричных заготовок. Дерево, металл, рука мастера. Три материала — один характер. PAZZ не про «эко-уют» и не про «сканди-минимализм». PAZZ про точность и характер — вещи, которые узнаются по стыку, а не по логотипу.</p>
+      </div>
+    </section>
+
+    <section id="join" class="join theme-dark">
+      <div class="join__wipe" aria-hidden="true">
+        <span class="join__wipe-line join__wipe-line--1"></span>
+        <span class="join__wipe-line join__wipe-line--2"></span>
+        <span class="join__wipe-bar join__wipe-bar--a"></span>
+        <span class="join__wipe-bar join__wipe-bar--b"></span>
+        <span class="join__wipe-fill"></span>
+        <span class="join__close"></span>
+      </div>
+      <div class="container join__container">
+        <div class="join__left">
+          <h2 class="section-title" data-num="02" data-split>Соединение</h2>
+          <div class="join__story">
+            <ol class="join__steps">
+              <li class="join__step is-active">
+                <span class="join__step-num" aria-hidden="true">01</span>
+                <p>Шип и паз размечаем по месту, а не по шаблону: припуск под ручную подгонку снимаем стамеской. Соединение садится плотно — без зазора и без люфта.</p>
+              </li>
+              <li class="join__step">
+                <span class="join__step-num" aria-hidden="true">02</span>
+                <p>В ответственных узлах нет саморезов и клея: держит сама геометрия. Дерево работает, а соединение остаётся жёстким годами.</p>
+              </li>
+              <li class="join__step">
+                <span class="join__step-num" aria-hidden="true">03</span>
+                <p>Так строили сто лет назад — и так строим сейчас. Узел можно разобрать, отреставрировать и собрать снова, не разрушая детали.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <figure class="join__media">
+          <div class="join__node" role="img" aria-label="Схема соединения шип-паз: прямоугольный шип бруска ясеня входит в прямоугольный паз ответного бруска">
+            <div class="join__stage">
+              <span class="join__face join__face--grain join__face--left-front" aria-hidden="true"></span>
+              <span class="join__face join__face--grain-top join__face--left-top" aria-hidden="true"></span>
+              <span class="join__face join__face--end join__face--socket-cap" aria-hidden="true">
+                <span class="join__socket">
+                  <span class="join__socket-back"></span>
+                </span>
+              </span>
+
+              <div class="join__tenon-clip">
+                <div class="join__tenon" aria-hidden="true">
+                  <span class="join__face join__face--grain join__face--tenon-front"></span>
+                  <span class="join__face join__face--grain-top join__face--tenon-top"></span>
+                </div>
+              </div>
+
+              <div class="join__node-right" aria-hidden="true">
+                <span class="join__face join__face--grain join__face--right-front"></span>
+                <span class="join__face join__face--grain-top join__face--right-top"></span>
+                <span class="join__face join__face--end join__face--right-cap"></span>
+              </div>
+
+              <div class="join__seam" aria-hidden="true">
+                <span class="join__seam-front"></span>
+                <span class="join__seam-top"></span>
+              </div>
+
+              <span class="join__dim join__dim--l" aria-hidden="true"><span>L</span></span>
+              <span class="join__dim join__dim--h" aria-hidden="true"><span>H</span></span>
+            </div>
+          </div>
+          <figcaption class="join__media-caption" id="join-node-caption"><span>02</span> Шип — паз · ясень · 1:1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog">
+      <div class="container">
+        <h2 class="section-title" data-num="03" data-split>Изделия</h2>
+        <div class="catalog__grid">
+
+          <article class="card card--tall">
+            <a class="card__media" href="#contact" aria-label="Стул «Шип» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/chair-320.avif 320w, assets/catalog/chair-640.avif 640w, assets/catalog/chair-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 440px">
+                <source type="image/webp" srcset="assets/catalog/chair-320.webp 320w, assets/catalog/chair-640.webp 640w, assets/catalog/chair-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 440px">
+                <img src="assets/catalog/chair.png" alt="Стул «Шип» из ясеня с льняной обивкой" width="1000" height="1250" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">01 / 08</span>
+              <h3 class="card__title"><a href="#contact">Стул «Шип»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Лён, масло</dd></div>
+                <div><dt>Размеры</dt><dd>48 × 52 × 80 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--wide">
+            <a class="card__media" href="#contact" aria-label="Обеденный стол «Гнездо» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/dining-table-320.avif 320w, assets/catalog/dining-table-640.avif 640w, assets/catalog/dining-table-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px">
+                <source type="image/webp" srcset="assets/catalog/dining-table-320.webp 320w, assets/catalog/dining-table-640.webp 640w, assets/catalog/dining-table-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px">
+                <img src="assets/catalog/dining-table.png" alt="Обеденный стол «Гнездо» из ясеня" width="1500" height="1000" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">02 / 08</span>
+              <h3 class="card__title"><a href="#contact">Стол «Гнездо»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Масло</dd></div>
+                <div><dt>Размеры</dt><dd>180 × 90 × 75 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--wide">
+            <a class="card__media" href="#contact" aria-label="Журнальный стол «Фуга» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/coffee-table-320.avif 320w, assets/catalog/coffee-table-640.avif 640w, assets/catalog/coffee-table-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px">
+                <source type="image/webp" srcset="assets/catalog/coffee-table-320.webp 320w, assets/catalog/coffee-table-640.webp 640w, assets/catalog/coffee-table-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 720px">
+                <img src="assets/catalog/coffee-table.png" alt="Журнальный стол «Фуга» из ясеня с нижней полкой" width="1500" height="1000" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">03 / 08</span>
+              <h3 class="card__title"><a href="#contact">Стол «Фуга»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Масло</dd></div>
+                <div><dt>Размеры</dt><dd>90 × 60 × 38 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--tall">
+            <a class="card__media" href="#contact" aria-label="Кресло «Царга» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/armchair-320.avif 320w, assets/catalog/armchair-640.avif 640w, assets/catalog/armchair-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 440px">
+                <source type="image/webp" srcset="assets/catalog/armchair-320.webp 320w, assets/catalog/armchair-640.webp 640w, assets/catalog/armchair-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 440px">
+                <img src="assets/catalog/armchair.png" alt="Кресло «Царга» из ясеня с льняной обивкой" width="1000" height="1250" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">04 / 08</span>
+              <h3 class="card__title"><a href="#contact">Кресло «Царга»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Лён, масло</dd></div>
+                <div><dt>Размеры</dt><dd>60 × 61 × 80 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--wide">
+            <a class="card__media" href="#contact" aria-label="Консоль «Нагель» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/console-table-320.avif 320w, assets/catalog/console-table-640.avif 640w, assets/catalog/console-table-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 640px">
+                <source type="image/webp" srcset="assets/catalog/console-table-320.webp 320w, assets/catalog/console-table-640.webp 640w, assets/catalog/console-table-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 640px">
+                <img src="assets/catalog/console-table.png" alt="Консольный стол «Нагель» из ясеня с нижней полкой" width="1500" height="1000" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">05 / 08</span>
+              <h3 class="card__title"><a href="#contact">Консоль «Нагель»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Масло</dd></div>
+                <div><dt>Размеры</dt><dd>120 × 38 × 82 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--tall">
+            <a class="card__media" href="#contact" aria-label="Табурет «Шкант» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/stool-320.avif 320w, assets/catalog/stool-640.avif 640w, assets/catalog/stool-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 440px">
+                <source type="image/webp" srcset="assets/catalog/stool-320.webp 320w, assets/catalog/stool-640.webp 640w, assets/catalog/stool-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 440px">
+                <img src="assets/catalog/stool.png" alt="Табурет «Шкант» из ясеня" width="1000" height="1250" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">06 / 08</span>
+              <h3 class="card__title"><a href="#contact">Табурет «Шкант»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Масло</dd></div>
+                <div><dt>Размеры</dt><dd>38 × 38 × 45 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--wide">
+            <a class="card__media" href="#contact" aria-label="Скамья «Врубка» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/bench-320.avif 320w, assets/catalog/bench-640.avif 640w, assets/catalog/bench-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 560px">
+                <source type="image/webp" srcset="assets/catalog/bench-320.webp 320w, assets/catalog/bench-640.webp 640w, assets/catalog/bench-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 560px">
+                <img src="assets/catalog/bench.png" alt="Скамья «Врубка» из ясеня" width="1500" height="1000" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">07 / 08</span>
+              <h3 class="card__title"><a href="#contact">Скамья «Врубка»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Масло</dd></div>
+                <div><dt>Размеры</dt><dd>140 × 40 × 45 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--wide">
+            <a class="card__media" href="#contact" aria-label="Полка «Ласточкин хвост» — обсудить заказ">
+              <picture>
+                <source type="image/avif" srcset="assets/catalog/shelf-320.avif 320w, assets/catalog/shelf-640.avif 640w, assets/catalog/shelf-960.avif 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 640px">
+                <source type="image/webp" srcset="assets/catalog/shelf-320.webp 320w, assets/catalog/shelf-640.webp 640w, assets/catalog/shelf-960.webp 960w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 640px">
+                <img src="assets/catalog/shelf.png" alt="Полка «Ласточкин хвост» из ясеня с деревянными кронштейнами" width="1500" height="1000" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="card__body">
+              <span class="card__num">08 / 08</span>
+              <h3 class="card__title"><a href="#contact">Полка «Ласточкин хвост»</a></h3>
+              <dl class="card__specs">
+                <div><dt>Порода</dt><dd>Ясень</dd></div>
+                <div><dt>Отделка</dt><dd>Воск</dd></div>
+                <div><dt>Размеры</dt><dd>90 × 24 × 32 см</dd></div>
+                <div><dt>Срок</dt><dd>по запросу</dd></div>
+              </dl>
+              <p class="card__price">Цена по запросу</p>
+              <a class="card__cta" href="#contact">Обсудить изделие <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="craft theme-dark">
+      <div class="container">
+        <h2 class="section-title" data-num="04" data-split>Мастерская</h2>
+        <div class="craft__intro">
+          <p>Каждый предмет начинается с эскиза на миллиметровке. Мастер размечает каждое соединение вручную — не по автогенерации CAD. Потом стамеска, рубанок, шлифовка до 320 грит, масло и воск. Готовое изделие уезжает с паспортом: порода дерева, партия масла, имя мастера, дата сборки.</p>
+          <figure class="craft__media">
+            <div class="craft__media-frame">
+              <video class="craft__video" muted loop playsinline preload="none" poster="assets/craft/marking-poster.webp" aria-hidden="true" data-lazy-video>
+                <source data-src="assets/craft/marking.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>02 — разметка узла по месту, с припуском под ручную подгонку</figcaption>
+          </figure>
+        </div>
+
+        <div class="craft__process">
+          <h3 class="block-title">Процесс</h3>
+          <ol class="process">
+            <li>
+              <span class="process__num">01</span>
+              <h4>Эскиз</h4>
+              <p>Пропорции и узлы считаем вручную, на миллиметровке, а не автогенерацией.</p>
+            </li>
+            <li>
+              <span class="process__num">02</span>
+              <h4>Разметка</h4>
+              <p>Каждый шип и паз размечаем по месту, с припуском под ручную подгонку.</p>
+            </li>
+            <li>
+              <span class="process__num">03</span>
+              <h4>Сборка</h4>
+              <p>Ответственные узлы — на шип-паз, без саморезов и скрытых шпаклёвок.</p>
+            </li>
+            <li>
+              <span class="process__num">04</span>
+              <h4>Отделка</h4>
+              <p>Шлифовка до 320 грит, масло и воск. Поверхность остаётся живой на ощупь.</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="passport" aria-labelledby="passport-title">
+          <div class="passport__intro">
+            <h3 id="passport-title">Паспорт изделия</h3>
+            <p class="passport__note">С каждым предметом — паспорт: порода, партия масла, мастер и дата сборки. Документ остаётся у владельца.</p>
+          </div>
+          <dl class="passport__list">
+            <div><dt>Порода</dt><dd>ясень · дуб · орех</dd></div>
+            <div><dt>Отделка</dt><dd>масло, воск</dd></div>
+            <div><dt>Соединения</dt><dd>шип-паз</dd></div>
+            <div><dt>Партия масла</dt><dd>на паспорте изделия</dd></div>
+            <div><dt>Мастер</dt><dd>на паспорте изделия</dd></div>
+            <div><dt>Дата сборки</dt><dd>на паспорте изделия</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title" data-num="05" data-split>Связаться</h2>
+        <div class="contact__grid">
+          <div class="contact__intro">
+            <p>Расскажите об изделии: размеры, порода, сроки. Ответим в течение рабочего дня.</p>
+            <ul class="contact__list">
+              <li>
+                <span>Telegram</span>
+                <a href="https://example.org/telegram" target="_blank" rel="noopener noreferrer">@demo</a>
+              </li>
+              <li>
+                <span>Телефон</span>
+                <span class="contact__value">не подключён</span>
+              </li>
+              <li>
+                <span>Почта</span>
+                <a href="mailto:demo@example.org">demo@example.org</a>
+              </li>
+            </ul>
+            <p class="contact__note">Демо-контакты: реальные каналы не подключены. Москва · самовывоз и доставка по России — условия обсуждаются при заказе.</p>
+          </div>
+
+          <form class="contact-form" id="contact-form" aria-describedby="contact-form-demo">
+            <label class="field">
+              <span>Имя</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Контакт</span>
+              <input type="text" name="contact" autocomplete="tel" placeholder="Telegram, телефон или почта" required>
+            </label>
+            <label class="field">
+              <span>Комментарий</span>
+              <textarea name="comment" rows="3" placeholder="Изделие, размеры, сроки"></textarea>
+            </label>
+
+            <div class="contact-form__hp" aria-hidden="true">
+              <label>Компания
+                <input type="text" name="company" tabindex="-1" autocomplete="off">
+              </label>
+            </div>
+
+            <div class="contact-form__consent">
+              <label class="checkbox">
+                <input type="checkbox" name="consent" required>
+                <span>Согласен на обработку персональных данных (152-ФЗ).</span>
+              </label>
+              <a class="contact-form__policy" href="privacy.html">Политика обработки данных</a>
+            </div>
+
+            <button class="btn" type="submit" data-magnetic>Отправить заявку</button>
+            <p class="contact-form__demo" id="contact-form-demo">Демо-проект: отправка не подключена. Заявка не будет отправлена.</p>
+            <p class="contact-form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="terms">
+          <article class="terms__item">
+            <h3>Гарантия</h3>
+            <p>Отвечаем за соединения и конструкцию. Точные условия и срок фиксируем в договоре.</p>
+          </article>
+          <article class="terms__item">
+            <h3>Сроки</h3>
+            <p>Зависят от изделия и загрузки мастерской. Точный срок называем после обсуждения задачи.</p>
+          </article>
+          <article class="terms__item">
+            <h3>Доставка</h3>
+            <p>Москва и Россия. Упаковку и условия обсуждаем при заказе; возможен самовывоз.</p>
+          </article>
+        </div>
+
+        <section class="reviews" aria-labelledby="reviews-title">
+          <h3 id="reviews-title">Отзывы</h3>
+          <p class="reviews__note">Демо-проект: отзывы не публикуются — здесь не будет выдуманных цитат и рейтингов.</p>
+        </section>
+
+        <div class="faq">
+          <h3>Вопросы</h3>
+          <details>
+            <summary>Из каких материалов вы работаете?</summary>
+            <p>Ясень, дуб, орех, металл и латунь. Используем масло и воск без скрытых шпаклёвок и фабричных заготовок.</p>
+          </details>
+          <details>
+            <summary>Как оформить заказ?</summary>
+            <p>Напишите в Telegram, на почту или через форму: расскажите об изделии, размерах и сроках. Мы ответим в течение рабочего дня.</p>
+          </details>
+          <details>
+            <summary>Сколько занимает изготовление?</summary>
+            <p>Срок зависит от изделия и загрузки мастерской. Точный срок подтверждаем после обсуждения задачи.</p>
+          </details>
+          <details>
+            <summary>Доставляете ли вы по России?</summary>
+            <p>Доставка по Москве и России — условия обсуждаются при заказе. Возможен самовывоз из мастерской в Москве.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 PAZZ · Мебель ручной работы · Москва</p>
+    <p class="site-footer__demo">Демо-проект для портфолио. PAZZ — вымышленный бренд, не коммерческая мастерская.</p>
+  </footer>
+
+  <script src="libs/gsap/gsap.min.js" defer></script>
+  <script src="libs/gsap/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

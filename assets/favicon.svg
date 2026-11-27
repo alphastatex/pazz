@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PAZZ">
+  <rect width="64" height="64" fill="#303030"/>
+  <path d="M20 48V16h11c6 0 10 4 10 9s-4 9-10 9h-5v14z" fill="#A4E630"/>
+  <rect x="26" y="22" width="6" height="7" fill="#303030"/>
+</svg>

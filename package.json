@@ -1,0 +1,30 @@
+{
+  "name": "pazz",
+  "version": "1.1.0",
+  "private": true,
+  "description": "PAZZ — одностраничный лендинг мебели ручной работы. Vanilla HTML/CSS/JS + GSAP.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs 8080",
+    "preview": "node scripts/serve.mjs 4173",
+    "images": "python scripts/gen-images.py",
+    "join:textures": "node scripts/build-join-textures.mjs",
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke.spec.mjs",
+    "test:qa": "playwright test --config=playwright.qa.config.mjs",
+    "lighthouse": "lhci autorun"
+  },
+  "keywords": [
+    "landing",
+    "furniture",
+    "gsap",
+    "vanilla"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.49.0",
+    "sharp": "^0.32.6"
+  }
+}
