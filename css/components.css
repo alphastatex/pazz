@@ -4,6 +4,7 @@
 .btn {
   display: inline-flex;
   align-items: center;
+  position: relative;
   padding: 18px 36px;
   background: var(--volcanic-slag);
   color: var(--alpine-ice);
@@ -12,10 +13,32 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.875rem;
-  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   border-radius: var(--radius-pill);
 }
-.btn:hover { background: var(--signal); color: var(--volcanic-slag); }
+/* Посадка «в паз»: кнопка сдвигается на 1–2 px, под ней прорезается
+   тонкий лаймовый шов. Только hover/focus-visible, без следования за курсором. */
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -3px;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+.btn:hover { background: var(--signal); color: var(--volcanic-slag); transform: translate(1px, 2px); }
+.btn:focus-visible { transform: translate(1px, 2px); }
+.btn:hover::after, .btn:focus-visible::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::after { transition: none; }
+  .btn:hover, .btn:focus-visible { transform: none; }
+}
 
 .section-title { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 32px; color: var(--text); }
 .section-title::before { content: attr(data-num); font-family: var(--font-accent); font-size: 1rem; color: var(--text-dim); margin-right: 24px; font-weight: 500; letter-spacing: 0.1em; vertical-align: middle; }
@@ -27,9 +50,57 @@
 /* Карточка изделия. */
 .card { background: var(--surface); display: flex; flex-direction: column; border: 1px solid var(--line-light); transition: border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); position: relative; z-index: var(--z-card); overflow: hidden; }
 .card:hover, .card:focus-within { border-color: var(--signal); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(48, 48, 48, 0.08); }
-.card__media { display: block; aspect-ratio: 4 / 3; background: var(--surface-alt); overflow: hidden; }
+.card__media { display: block; aspect-ratio: 4 / 3; background: var(--surface-alt); overflow: hidden; position: relative; }
 .card__media img { width: 100%; height: 100%; object-fit: contain; transition: transform var(--dur-slow) var(--ease-out); }
 .card:hover .card__media img { transform: scale(1.04); }
+
+/* Техническая подпись карточки: размерная линия с засечками и числом.
+   На точном курсоре — по hover/focus, на тач-устройствах видна всегда. */
+.card__media::before,
+.card__media::after { content: ""; position: absolute; left: 20%; right: 20%; pointer-events: none; }
+.card__media::before {
+  bottom: 16px;
+  height: 7px;
+  background:
+    linear-gradient(var(--signal), var(--signal)) left center / 1px 7px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) right center / 1px 7px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) center / 100% 1px no-repeat;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.card__media::after {
+  content: attr(data-dim);
+  left: 50%;
+  right: auto;
+  bottom: 26px;
+  padding: 2px 8px;
+  transform: translate(-50%, 4px);
+  background: var(--surface-alt);
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+.card:hover .card__media::before,
+.card:focus-within .card__media::before { transform: scaleX(1); }
+.card:hover .card__media::after,
+.card:focus-within .card__media::after { opacity: 1; transform: translate(-50%, 0); }
+
+@media (hover: none), (pointer: coarse) {
+  .card__media::before { transform: scaleX(1); }
+  .card__media::after { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__media::before, .card__media::after { transition: none; }
+  .card__media::after { transform: translate(-50%, 0); }
+}
 .card__body { display: flex; flex-direction: column; gap: 12px; padding: 28px 32px 32px; flex: 1; }
 .card__num { font-family: var(--font-accent); font-size: 0.875rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; }
 .card__title { font-family: var(--font-display); font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.1; margin: 0; color: var(--text); }
@@ -49,13 +120,6 @@
   .card__specs { max-height: 0; margin-top: 0; opacity: 0; overflow: hidden; transition: max-height var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease-out), margin-top var(--dur-slow) var(--ease-out); }
   .card:hover .card__specs, .card:focus-within .card__specs { max-height: 220px; margin-top: 4px; opacity: 1; }
 }
-
-/* Курсор «Смотреть» на карточках (только JS + точный курсор). */
-.cursor-label { position: fixed; top: 0; left: 0; z-index: var(--z-cursor); pointer-events: none; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
-.cursor-label.is-visible { opacity: 1; }
-.cursor-label span { display: inline-block; padding: 12px 18px; border-radius: var(--radius-round); background: var(--signal); color: var(--volcanic-slag); font-family: var(--font-accent); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; transform: translate(-50%, -50%) scale(0.9); transition: transform var(--dur-fast) var(--ease-out); }
-.cursor-label.is-visible span { transform: translate(-50%, -50%) scale(1); }
-.has-cursor .card__media { cursor: none; }
 
 /* Форма заявки. */
 .contact-form { display: flex; flex-direction: column; gap: 18px; font-family: var(--font-accent); }

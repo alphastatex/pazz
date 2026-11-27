@@ -7,7 +7,6 @@
 import { initMenu } from './modules/menu.js';
 import { initHeaderTheme } from './modules/header-theme.js';
 import { initSectionIndex } from './modules/section-index.js';
-import { initInteractions } from './modules/interactions.js';
 import { initContactForm } from './modules/contact-form.js';
 import { initHeroScene } from './modules/hero-scene.js';
 import { initCraftVideo } from './modules/craft-video.js';
@@ -17,7 +16,6 @@ function boot() {
   initMenu();
   initHeaderTheme();
   initSectionIndex();
-  initInteractions();
   initContactForm();
   initHeroScene();
   initCraftVideo();

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, devices } from '@playwright/test';
 
 test.describe('PAZZ smoke', () => {
   test('меню открывается, закрывается по Esc и возвращает фокус', async ({ page }) => {
@@ -46,6 +46,16 @@ test.describe('PAZZ smoke', () => {
     expect(scenePosition).toBe('absolute');
 
     await expect(page.locator('.card__specs').first()).toBeVisible();
+
+    const cta = page.locator('.hero__action .btn');
+    await cta.hover();
+    expect(await cta.evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+
+    const media = page.locator('#catalog .card__media').first();
+    await page.locator('#catalog .card').first().hover();
+    await expect.poll(async () => media.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
+    const labelTransform = await media.evaluate((el) => getComputedStyle(el, '::after').transform);
+    expect(labelTransform).toMatch(/, 0\)$/);
   });
 
   test('hero: один кадр, нет стола и нет marquee', async ({ page }) => {
@@ -68,7 +78,7 @@ test.describe('PAZZ smoke', () => {
     await expect(page.locator('#join svg')).toHaveCount(0);
   });
 
-  test('каталог: 8 карточек с <picture>, полка с фото, правый индекс 01–05', async ({ page }) => {
+  test('каталог: 8 карточек с <picture>, полка с фото, правый индекс 01–05', async ({ page, browser }) => {
     await page.goto('/');
 
     const cards = page.locator('#catalog .card');
@@ -77,6 +87,37 @@ test.describe('PAZZ smoke', () => {
     await expect(page.locator('#catalog img[src$="/shelf.png"]')).toHaveCount(1);
     await expect(page.locator('#catalog img[src$="shelf.svg"]')).toHaveCount(0);
     await expect(page.locator('#catalog img[src$="/table.png"]')).toHaveCount(0);
+
+    await expect(page.locator('.cursor-label')).toHaveCount(0);
+    await expect(page.locator('[data-magnetic]')).toHaveCount(0);
+
+    const dims = page.locator('#catalog .card__media[data-dim]');
+    await expect(dims).toHaveCount(8);
+
+    const firstMedia = dims.first();
+    const dim = await firstMedia.getAttribute('data-dim');
+    expect(dim).toBeTruthy();
+    await cards.first().hover();
+    await expect.poll(async () => firstMedia.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
+    await expect.poll(async () => firstMedia.evaluate((el) => getComputedStyle(el, '::before').transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
+    const label = await firstMedia.evaluate((el) => getComputedStyle(el, '::after').content);
+    expect(label).toContain(dim);
+
+    await page.mouse.move(0, 0);
+    const cta = page.locator('.hero__action .btn');
+    await page.keyboard.press('Tab');
+    await cta.focus();
+    expect(await cta.evaluate((el) => el.matches(':focus-visible'))).toBe(true);
+    await expect.poll(async () => cta.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 1, 2)');
+    await expect.poll(async () => cta.evaluate((el) => getComputedStyle(el, '::after').transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
+
+    const touch = await browser.newContext({ ...devices['iPhone 13'] });
+    const touchPage = await touch.newPage();
+    await touchPage.goto('/');
+    const touchMedia = touchPage.locator('#catalog .card__media').first();
+    expect(await touchMedia.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
+    expect(await touchMedia.evaluate((el) => getComputedStyle(el, '::before').transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
+    await touch.close();
 
     const images = await page.locator('#catalog .card__media img').evaluateAll((imgs) =>
       imgs.map((img) => ({
