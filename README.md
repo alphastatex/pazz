@@ -81,22 +81,28 @@ PAZZ говорит не про «уют» и не про «скандинавс
 
 ## Качество
 
-Lighthouse mobile на gzip-превью, CPU ×4:
+Lighthouse 12 на live HTTPS. Mobile — медиана 3 прогонов, режим `simulate`
+(Slow 4G, CPU ×4); desktop — preset `desktop`.
 
-| Метрика | Результат |
-| --- | --- |
-| Performance | 93 |
-| Accessibility | 100 |
-| Best Practices | 100 |
-| SEO | 100 |
-| LCP | 2,07 s |
-| CLS | 0 |
-| TBT | 236 ms |
-| Стартовая загрузка | 349 KiB |
-| JS (gzip) | ≈ 58 KB |
+| Метрика | Mobile | Desktop |
+| --- | --- | --- |
+| Performance | 96 | 96 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| LCP | 2,46 s | 1,05 s |
+| CLS | 0 | 0 |
+| TBT | 42 ms | 0 ms |
+| Загрузка | 343 KiB | 572 KiB |
+
+На mobile наблюдаемый (observed) LCP — 0,55 с: кадр стула загружается за
+315 мс, а Lantern-симуляция добавляет запас. `modulepreload` убрал водопад
+`main.js` → 6 модулей, и медиана live LCP опустилась с 2,57 до 2,46 с.
 
 - 22/22 сценария в Chromium: smoke, 2.5D и QA.
 - 15/15 кросс-браузерных проверок: Chromium, Firefox, WebKit/iPhone 13.
+- Live-прогон Chromium, Firefox, WebKit/iPhone 13, Pixel 5: 0 ошибок консоли,
+  0 битых изображений, 0 overflow, 404 отдаёт 404, форма-демо отвечает.
 - Ширины 320/375/768/1024/1440/1920: overflow нет, консоль чистая.
 - WCAG 2.2 AA: контраст, focus-ring, тап-таргеты ≥ 44 px, клавиатура, aria,
   skip-link, корректные заголовки и alt.
@@ -110,7 +116,8 @@ Lighthouse mobile на gzip-превью, CPU ×4:
   формы показан в отдельном кейсе
   [Ombre Coffee](https://alphastatex.github.io/ombre-coffee/).
 - Изображения каталога и hero сгенерированы; производственных фото нет.
-- Полевые Core Web Vitals (в первую очередь INP) измеряются после деплоя.
+- Лабораторные Core Web Vitals сняты на live; полевые (в первую очередь INP)
+  появятся после реального трафика.
 
 ## Для чего этот кейс
 
