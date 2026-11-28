@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "node scripts/serve.mjs 8080",
     "preview": "node scripts/serve.mjs 4173",
+    "shots": "node scripts/capture-screenshots.mjs",
     "images": "python scripts/gen-images.py",
     "join:textures": "node scripts/build-join-textures.mjs",
     "test": "playwright test",

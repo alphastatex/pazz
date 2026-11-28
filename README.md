@@ -7,7 +7,7 @@
 > **Демо-проект для портфолио.** PAZZ — вымышленный бренд. Контакты —
 > заглушки, форма не отправляет заявки, реального производства и продаж нет.
 
-**Live-демо:** https://alphastatex.github.io/pazz/ (включается на этапе деплоя).
+**Live-демо:** https://alphastatex.github.io/pazz/
 **Исходный код:** https://github.com/alphastatex/pazz
 
 ## Идея
@@ -31,6 +31,28 @@ PAZZ говорит не про «уют» и не про «скандинавс
 - **Контакты** — демо-форма заявки, гарантия, сроки, доставка и FAQ.
 - **Правый индекс 01–05** — постоянная навигация по секциям.
 
+## Скриншоты
+
+Кадры сняты с live-сайта через Playwright и сжаты `sharp` в WebP
+(`scripts/capture-screenshots.mjs`). Папка `docs/screenshots/` нужна только
+для этого README и на GitHub Pages не публикуется.
+
+### Десктоп, 1440×900
+
+| Hero | «Соединение» на пине |
+| --- | --- |
+| <img src="docs/screenshots/desktop-hero.webp" width="640" alt="Hero: вордмарк PAZZ, кресло и лаймовая подложка"> | <img src="docs/screenshots/desktop-join.webp" width="640" alt="Сцена соединения: бруски сошлись, лаймовый шов и выезд"> |
+
+| Мастерская | Каталог |
+| --- | --- |
+| <img src="docs/screenshots/desktop-craft.webp" width="640" alt="Мастерская: плоскость ясеня с разметкой шип-паза и процесс 01–04"> | <img src="docs/screenshots/desktop-catalog.webp" width="640" alt="Каталог: асимметричная сетка из восьми изделий"> |
+
+### Мобильный, 390×844
+
+| Hero | «Соединение» | «Связаться» |
+| --- | --- | --- |
+| <img src="docs/screenshots/mobile-hero.webp" width="240" alt="Мобильный hero: кресло, вордмарк и CTA"> | <img src="docs/screenshots/mobile-join.webp" width="240" alt="Мобильная сцена соединения: три шага истории и узел"> | <img src="docs/screenshots/mobile-contact.webp" width="240" alt="Мобильные контакты: демо-каналы и форма заявки"> |
+
 ## Как это сделано
 
 - Vanilla HTML + CSS + JS, без фреймворков и сборщика.
@@ -44,6 +66,18 @@ PAZZ говорит не про «уют» и не про «скандинавс
 - Адаптив от 320 до 1920 px, без горизонтального скролла.
 - Без JS весь контент остаётся видимым, сцена статична, форма скрыта.
 - `prefers-reduced-motion`: без пина и параллакса; сцены статичны.
+
+## Деплой
+
+- Сайт — статика без сборщика: `index.html`, `privacy.html`, `robots.txt`,
+  `sitemap.xml`, `css/`, `js/`, `assets/`, `libs/`.
+- GitHub Actions (`.github/workflows/pages.yml`): job `build` копирует только
+  файлы сайта в `_site`, job `deploy` публикует артефакт через
+  `actions/deploy-pages`. Разделение на два job'а снимает гонку артефакта
+  `github-pages`.
+- README, `master_command.md`, тесты, скрипты, конфиги и `docs/` на Pages
+  не попадают.
+- Live: https://alphastatex.github.io/pazz/
 
 ## Качество
 
@@ -73,7 +107,8 @@ Lighthouse mobile на gzip-превью, CPU ×4:
 - Контакты — заглушки на `example.org`; телефон не подключён.
 - Форма — визуальный демо-блок: заявки не отправляются.
 - Боевой домен, Worker/CRM и Turnstile не подключаются. Рабочий бэкенд
-  формы показан в отдельном кейсе Ombre Coffee.
+  формы показан в отдельном кейсе
+  [Ombre Coffee](https://alphastatex.github.io/ombre-coffee/).
 - Изображения каталога и hero сгенерированы; производственных фото нет.
 - Полевые Core Web Vitals (в первую очередь INP) измеряются после деплоя.
 
