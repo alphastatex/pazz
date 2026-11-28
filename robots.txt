@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /pazz/libs/
 
 Sitemap: https://alphastatex.github.io/pazz/sitemap.xml
