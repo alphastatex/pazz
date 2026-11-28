@@ -9,6 +9,12 @@
 
 **Live-демо:** https://alphastatex.github.io/pazz/
 **Исходный код:** https://github.com/alphastatex/pazz
+**Статус:** v1.0.0 — заморожен после live QA.
+
+Кейс также встроен в оба портфолио:
+[классическое](https://alphastatex.github.io/portfolio/) и
+[3D-витрину ALPHASTATES](https://alphastatex.github.io/alpha-3d/) (карточка
+PAZZ со scroll-превью).
 
 ## Идея
 
