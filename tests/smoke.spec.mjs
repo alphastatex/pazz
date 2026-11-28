@@ -137,9 +137,56 @@ test.describe('PAZZ smoke', () => {
       expect(image.avif && image.webp).toBeTruthy();
     }
 
+    const index = page.locator('.section-index');
     const indexNums = page.locator('.section-index__num');
     await expect(indexNums).toHaveCount(5);
     await expect(indexNums.last()).toHaveText('05');
+
+    // Индекс декоративный: aria-hidden, вне Tab, 64px полоса, номера не лезут в контент.
+    await expect(index).toHaveAttribute('aria-hidden', 'true');
+    const indexTabs = await index.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('tabindex')));
+    expect(indexTabs).toEqual(['-1', '-1', '-1', '-1', '-1']);
+
+    const band = await page.evaluate(() => {
+      const container = document.querySelector('#manifest .container');
+      const style = getComputedStyle(container);
+      const contentRight = container.getBoundingClientRect().right - parseFloat(style.paddingRight);
+      const numLefts = Array.from(document.querySelectorAll('.section-index__num')).map((el) => el.getBoundingClientRect().left);
+      const rect = document.querySelector('.section-index').getBoundingClientRect();
+      return {
+        padding: parseFloat(style.paddingRight),
+        contentRight: Math.floor(contentRight),
+        minNumLeft: Math.min(...numLefts),
+        right: rect.right,
+        vw: window.innerWidth
+      };
+    });
+    expect(band.padding).toBe(64);
+    expect(band.minNumLeft).toBeGreaterThanOrEqual(band.contentRight - 1);
+    expect(band.right).toBeLessThanOrEqual(band.vw);
+
+    // Active и тёмная тема: каталог → 03, мастерская → 04 + is-over-dark.
+    await page.evaluate(() => {
+      const el = document.getElementById('catalog');
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + el.offsetHeight / 2 - window.innerHeight / 2);
+    });
+    await expect(index.locator('a.is-active .section-index__num')).toHaveText('03');
+    await expect(index).not.toHaveClass(/is-over-dark/);
+    // После выхода из пина #join индекс снова виден (не остался погашенным).
+    await expect(index).not.toHaveClass(/is-faded/);
+
+    await page.evaluate(() => {
+      const el = document.getElementById('craft');
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + el.offsetHeight / 2 - window.innerHeight / 2);
+    });
+    await expect(index.locator('a.is-active .section-index__num')).toHaveText('04');
+    await expect(index).toHaveClass(/is-over-dark/);
+
+    // Ниже 1200 индекс скрыт, на 1200+ снова виден.
+    await page.setViewportSize({ width: 1024, height: 720 });
+    await expect(index).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(index).toBeVisible();
   });
 
   test('стул скрывается после #join и возвращается при скролле вверх', async ({ page }) => {

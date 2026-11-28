@@ -235,7 +235,7 @@
 
     <section id="hero" class="hero">
       <div class="hero__top">
-        <p class="hero__eyebrow">Мебель ручной работы · Москва</p>
+        <p class="hero__eyebrow">Мебель ручной работы<span class="hero__eyebrow-city">Москва</span></p>
         <p class="hero__category">Изделия</p>
       </div>
 
@@ -536,10 +536,62 @@
         <div class="craft__intro">
           <p>Каждый предмет начинается с эскиза на миллиметровке. Мастер размечает каждое соединение вручную — не по автогенерации CAD. Потом стамеска, рубанок, шлифовка до 320 грит, масло и воск. Готовое изделие уезжает с паспортом: порода дерева, партия масла, имя мастера, дата сборки.</p>
           <figure class="craft__media">
-            <div class="craft__media-frame">
-              <video class="craft__video" muted loop playsinline preload="none" poster="assets/craft/marking-poster.webp" aria-hidden="true" data-lazy-video>
-                <source data-src="assets/craft/marking.mp4" type="video/mp4">
-              </video>
+            <div class="craft__board" role="img" aria-label="Плоскость ясеня с технической разметкой шип-паза, размерными линиями и меткой 02">
+              <svg class="craft__board-svg" viewBox="0 0 832 448" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <pattern id="craft-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M28 0H0V28" fill="none" stroke="#EDECEC" stroke-opacity="0.09" stroke-width="1"/>
+                  </pattern>
+                  <pattern id="craft-grid-major" width="140" height="140" patternUnits="userSpaceOnUse">
+                    <path d="M140 0H0V140" fill="none" stroke="#EDECEC" stroke-opacity="0.16" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <rect width="832" height="448" fill="url(#craft-grid)"/>
+                <rect width="832" height="448" fill="url(#craft-grid-major)"/>
+
+                <g class="craft-board__marks" fill="none" stroke="#EDECEC" stroke-opacity="0.35" stroke-width="1">
+                  <path d="M24 40V24H40"/>
+                  <path d="M792 24H808V40"/>
+                  <path d="M808 408V424H792"/>
+                  <path d="M40 424H24V408"/>
+                </g>
+
+                <g class="craft-board__joint" fill="none" stroke="#EDECEC" stroke-opacity="0.92" stroke-width="1.6">
+                  <path d="M436 184H592V204H640V256H592V276H436Z"/>
+                  <rect x="660" y="64" width="116" height="320"/>
+                  <line x1="436" y1="230" x2="776" y2="230" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="10 6"/>
+                  <path d="M660 204H700V256H660" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="6 5"/>
+                </g>
+
+                <g class="craft-board__insert" fill="none" stroke="#A4E630" stroke-width="2">
+                  <path d="M642 230H655"/>
+                  <path d="M650 225L658 230L650 235"/>
+                  <circle cx="640" cy="230" r="3" fill="#A4E630" stroke="none"/>
+                </g>
+
+                <g class="craft-board__dims" fill="none" stroke="#EDECEC" stroke-opacity="0.6" stroke-width="1">
+                  <path d="M416 184H421M416 276H421M416 184V276"/>
+                  <path d="M660 404H776M660 399V409M776 399V409"/>
+                  <path d="M660 190H700M660 185V195M700 185V195"/>
+                  <path d="M436 44H776M436 39V49M776 39V49"/>
+                </g>
+
+                <g class="craft-board__notes" font-family="'IBM Plex Sans', sans-serif" fill="#EDECEC" fill-opacity="0.85" font-size="15" letter-spacing="1.5">
+                  <text x="404" y="235" text-anchor="end">92</text>
+                  <text x="680" y="180" text-anchor="middle">40</text>
+                  <text x="718" y="426" text-anchor="middle">116</text>
+                  <text x="606" y="36" text-anchor="middle">L 340</text>
+                  <text x="770" y="426" text-anchor="end">1:2</text>
+                </g>
+
+                <g class="craft-board__marker">
+                  <rect x="48" y="48" width="46" height="26" rx="2" fill="#A4E630"/>
+                  <text x="71" y="66" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="15" font-weight="600" letter-spacing="1.5" fill="#303030">02</text>
+                  <path d="M94 61H150" stroke="#A4E630" stroke-width="2"/>
+                  <circle cx="156" cy="61" r="3.5" fill="#A4E630"/>
+                </g>
+              </svg>
             </div>
             <figcaption>02 — разметка узла по месту, с припуском под ручную подгонку</figcaption>
           </figure>
@@ -643,6 +695,13 @@
             <p class="contact-form__demo" id="contact-form-demo">Демо-проект: отправка не подключена. Заявка не будет отправлена.</p>
             <p class="contact-form__status" role="status" aria-live="polite"></p>
           </form>
+
+          <noscript>
+            <div class="contact-noscript">
+              <p class="contact-noscript__title">Написать напрямую</p>
+              <p>Онлайн-форма работает на JavaScript. Напишите в Telegram или на почту — ответим в течение рабочего дня.</p>
+            </div>
+          </noscript>
         </div>
 
         <div class="terms">

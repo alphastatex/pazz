@@ -31,13 +31,20 @@
   transition: transform var(--dur-fast) var(--ease-out);
   pointer-events: none;
 }
-.btn:hover { background: var(--signal); color: var(--volcanic-slag); transform: translate(1px, 2px); }
+/* Hover — только для точного курсора: на тач-экранах он залипает после тапа. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--signal); color: var(--volcanic-slag); transform: translate(1px, 2px); }
+  .btn:hover::after { transform: scaleX(1); }
+}
 .btn:focus-visible { transform: translate(1px, 2px); }
-.btn:hover::after, .btn:focus-visible::after { transform: scaleX(1); }
+.btn:focus-visible::after { transform: scaleX(1); }
+/* Отклик на нажатие для тача и мыши: сдвиг и шов живут только во время press. */
+.btn:active { background: var(--signal); color: var(--volcanic-slag); transform: translate(1px, 2px); }
+.btn:active::after { transform: scaleX(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::after { transition: none; }
-  .btn:hover, .btn:focus-visible { transform: none; }
+  .btn:hover, .btn:focus-visible, .btn:active { transform: none; }
 }
 
 .section-title { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 32px; color: var(--text); }
@@ -104,7 +111,7 @@
 .card__body { display: flex; flex-direction: column; gap: 12px; padding: 28px 32px 32px; flex: 1; }
 .card__num { font-family: var(--font-accent); font-size: 0.875rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; }
 .card__title { font-family: var(--font-display); font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.1; margin: 0; color: var(--text); }
-.card__title a { color: inherit; }
+.card__title a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .card__title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .card__specs { display: grid; gap: 6px; margin: 4px 0 0; font-family: var(--font-accent); font-size: 0.875rem; color: var(--text-dim); }
 .card__specs div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 6px; border-bottom: 1px dotted var(--line-light); }
@@ -129,7 +136,7 @@
 .contact-form textarea { min-height: 96px; resize: vertical; }
 .contact-form input[type="text"]:focus, .contact-form textarea:focus { border-color: var(--volcanic-slag); outline-offset: 2px; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--text-dim); opacity: 1; }
-.contact-form .checkbox { display: flex; align-items: flex-start; gap: 12px; font-size: 0.875rem; line-height: 1.5; color: var(--text-dim); }
+.contact-form .checkbox { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 0.875rem; line-height: 1.5; color: var(--text-dim); }
 .contact-form .checkbox input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--volcanic-slag); }
 .contact-form__consent { display: flex; flex-direction: column; gap: 2px; }
 .contact-form__policy { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-accent); font-size: 0.875rem; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
@@ -140,6 +147,11 @@
 .contact-form .contact-form__status { min-height: 1.6em; font-family: var(--font-accent); font-size: 0.875rem; line-height: 1.5; color: var(--text-dim); }
 .contact-form__status.is-error { color: #B3261E; }
 .contact-form__status.is-success { color: #1E6B33; }
+
+/* Без JS форма скрыта: вместо пустой колонки — заметка с прямыми контактами. */
+.contact-noscript { align-self: start; max-width: 46ch; padding: 32px; background: var(--surface); border: 1px solid var(--line-light); }
+.contact-noscript p { max-width: none; color: var(--text-dim); font-family: var(--font-accent); font-size: 1rem; line-height: 1.7; }
+.contact-noscript .contact-noscript__title { margin-bottom: 12px; color: var(--text); font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; }
 
 /* FAQ. */
 .faq { margin-top: clamp(60px, 8vw, 100px); border-top: 1px solid var(--line-light); }

@@ -181,7 +181,7 @@ test.describe('QA: доступность', () => {
 });
 
 test.describe('QA: производительность и бюджеты', () => {
-  test('CLS ≤ 0.1, старт ≤ 1.2 MB, видео #craft грузится лениво', async ({ page }) => {
+  test('CLS ≤ 0.1, старт ≤ 1.2 MB, #craft на статичной доске без видео', async ({ page }) => {
     const errors = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
@@ -215,26 +215,25 @@ test.describe('QA: производительность и бюджеты', () =
 
     expect(startup.bytes, 'startup transfer bytes').toBeLessThanOrEqual(1200000);
     expect(startup.cls, 'initial CLS').toBeLessThanOrEqual(0.1);
-    expect(startup.names.some((name) => name.includes('marking.mp4'))).toBe(false);
+    expect(startup.names.some((name) => /\.mp4(\?|$)/.test(name))).toBe(false);
 
     await page.locator('.craft__media').scrollIntoViewIfNeeded();
-    // WebKit не отдаёт медиа-загрузки в PerformanceResourceTiming, поэтому
-    // проверяем состояние самого <video>: источник подключён и метаданные есть.
-    await page.waitForFunction(
-      () => {
-        const video = document.querySelector('.craft__video');
-        return video instanceof HTMLVideoElement
-          && video.currentSrc.includes('marking.mp4')
-          && video.readyState >= 1;
-      },
-      null,
-      { timeout: 10000 }
-    );
+    const board = page.locator('.craft__board');
+    await expect(board).toBeVisible();
+    await expect(page.locator('.craft__media video')).toHaveCount(0);
+    await expect(page.locator('.craft__board-svg')).toHaveCount(1);
+
+    const boardBox = await board.boundingBox();
+    expect(boardBox?.width ?? 0).toBeGreaterThan(0);
+    expect(boardBox?.height ?? 0).toBeGreaterThan(0);
+
+    const boardBg = await board.evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(boardBg, 'craft board has a texture layer').not.toBe('none');
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(800);
     const finalCls = await page.evaluate(() => window.__qaCls);
-    expect(finalCls, 'CLS after lazy content').toBeLessThanOrEqual(0.1);
+    expect(finalCls, 'CLS after scrolling').toBeLessThanOrEqual(0.1);
     expect(errors).toEqual([]);
   });
 

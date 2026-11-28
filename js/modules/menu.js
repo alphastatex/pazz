@@ -38,11 +38,21 @@ export function initMenu() {
       lastFocused = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
         ? document.activeElement
         : toggle;
-      // Ждём, пока оверлей станет видимым: focus() по hidden-элементу игнорируется.
+      // Ждём, пока оверлей станет видимым: focus() по hidden-элементу
+      // игнорируется. На WebKit/Firefox visibility успевает переключиться
+      // позже 60 мс, поэтому повторяем попытку, пока фокус не встанет.
       window.clearTimeout(focusTimer);
-      focusTimer = window.setTimeout(() => {
-        if (nav.classList.contains('is-open')) focusables()[0]?.focus();
-      }, 60);
+      let attempts = 0;
+      const moveFocus = () => {
+        if (!nav.classList.contains('is-open')) return;
+        const first = focusables()[0];
+        if (first && document.activeElement !== first) first.focus();
+        attempts += 1;
+        if (first && !nav.contains(document.activeElement) && attempts < 12) {
+          focusTimer = window.setTimeout(moveFocus, 40);
+        }
+      };
+      focusTimer = window.setTimeout(moveFocus, 60);
     } else if (wasOpen) {
       // Если меню закрыли быстрее 60 мс, отложенный фокус не должен
       // перебивать возврат фокуса на toggle.

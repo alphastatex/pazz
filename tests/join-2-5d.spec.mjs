@@ -37,6 +37,8 @@ test.describe('join 2.5D', () => {
 
   test('паз/шип: шип входит, клип устья держит, шов проявляется', async ({ page }) => {
     await openJoinAtProgress(page, 0.78);
+    // Правый индекс на время лаймовой заливки гаснет (возврат проверит smoke).
+    await expect(page.locator('.section-index')).toHaveClass(/is-faded/);
 
     const stageWidth = (await page.locator('.join__stage').boundingBox()).width;
 

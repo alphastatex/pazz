@@ -9,7 +9,6 @@ import { initHeaderTheme } from './modules/header-theme.js';
 import { initSectionIndex } from './modules/section-index.js';
 import { initContactForm } from './modules/contact-form.js';
 import { initHeroScene } from './modules/hero-scene.js';
-import { initCraftVideo } from './modules/craft-video.js';
 import { initReveals } from './modules/reveals.js';
 
 function boot() {
@@ -18,7 +17,6 @@ function boot() {
   initSectionIndex();
   initContactForm();
   initHeroScene();
-  initCraftVideo();
   initReveals();
   refreshAfterAssets();
 }
