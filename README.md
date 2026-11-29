@@ -81,7 +81,7 @@ PAZZ говорит не про «уют» и не про «скандинавс
   файлы сайта в `_site`, job `deploy` публикует артефакт через
   `actions/deploy-pages`. Разделение на два job'а снимает гонку артефакта
   `github-pages`.
-- README, `master_command.md`, тесты, скрипты, конфиги и `docs/` на Pages
+- README, тесты, скрипты, конфиги и `docs/` на Pages
   не попадают.
 - Live: https://alphastatex.github.io/pazz/
 

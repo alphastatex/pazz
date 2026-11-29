@@ -16,3 +16,12 @@ assets/join/_incoming/
 
 # Internal working document
 master_command.md
+
+# Env
+.env
+.env.*
+.dev.vars
+
+# Общие команды и агенты _ai (junction)
+.kilo/command/
+.kilo/agent/
